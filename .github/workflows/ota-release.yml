@@ -1,0 +1,175 @@
+name: Build & Publish OTA Release (Sister for Perta)
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - 'decoded/**'
+      - 'ota-src/**'
+      - 'changelog.txt'
+  workflow_dispatch:
+    inputs:
+      force_update:
+        description: 'Wajibkan pembaruan (forceUpdate)'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-release:
+    runs-on: ubuntu-latest
+    env:
+      APKTOOL_VERSION: '3.0.3'
+      BUILD_TOOLS_VERSION: '35.0.1'
+      ANDROID_COMPILE_SDK: '35'
+      APK_FILENAME: 'sister-for-perta.apk'
+      # Isi dengan domain kustom saat sudah aktif (misal: https://sister.cure.my.id)
+      CUSTOM_DOMAIN_URL: ''
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 11
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '11'
+
+      - name: Install Android SDK build-tools & platform
+        run: |
+          yes | ${ANDROID_HOME}/cmdline-tools/latest/bin/sdkmanager "build-tools;${BUILD_TOOLS_VERSION}" "platforms;android-${ANDROID_COMPILE_SDK}" >/dev/null
+
+      - name: Download Apktool ${{ env.APKTOOL_VERSION }}
+        run: |
+          mkdir -p _ci_tools
+          curl -fsSL -o _ci_tools/apktool.jar \
+            "https://github.com/iBotPeaches/Apktool/releases/download/v${APKTOOL_VERSION}/apktool_${APKTOOL_VERSION}.jar"
+
+      - name: Compile OTA Java sources -> DEX -> smali_classes3
+        if: hashFiles('ota-src/**/*.java') != ''
+        run: |
+          ANDROID_JAR="${ANDROID_HOME}/platforms/android-${ANDROID_COMPILE_SDK}/android.jar"
+          D8="${ANDROID_HOME}/build-tools/${BUILD_TOOLS_VERSION}/d8"
+          rm -rf _ota_build && mkdir -p _ota_build/stubs_cls _ota_build/app_cls _ota_build/dex
+
+          javac --release 8 -cp "$ANDROID_JAR" -d _ota_build/stubs_cls \
+            ota-stubs/androidx/core/content/FileProvider.java
+          javac --release 8 -cp "$ANDROID_JAR:_ota_build/stubs_cls" -d _ota_build/app_cls \
+            $(find ota-src -name '*.java')
+          "$D8" --release --min-api 16 --lib "$ANDROID_JAR" --output _ota_build/dex \
+            $(find _ota_build/app_cls -name '*.class')
+
+          (cd _ota_build/dex && zip -q ../ota_only.apk classes.dex)
+          java -jar _ci_tools/apktool.jar d -r -f _ota_build/ota_only.apk -o _ota_build/smali_out
+          rm -f decoded/smali_classes3/com/unej/sisterforstudent/config/util/OtaUpdate*.smali
+          cp _ota_build/smali_out/smali/com/unej/sisterforstudent/config/util/OtaUpdate*.smali \
+            decoded/smali_classes3/com/unej/sisterforstudent/config/util/
+
+      - name: Build, Zipalign & Sign Release APK
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          BT="${ANDROID_HOME}/build-tools/${BUILD_TOOLS_VERSION}"
+          mkdir -p public _ci_keys
+          echo "$KEYSTORE_BASE64" | base64 -d > _ci_keys/release.jks
+
+          java -jar _ci_tools/apktool.jar b decoded -o _unsigned.apk
+          "$BT/zipalign" -f -p 4 _unsigned.apk _aligned.apk
+          "$BT/apksigner" sign \
+            --ks _ci_keys/release.jks \
+            --ks-key-alias "$KEY_ALIAS" \
+            --ks-pass "pass:${KEYSTORE_PASSWORD}" \
+            --key-pass "pass:${KEY_PASSWORD}" \
+            --out "public/${APK_FILENAME}" \
+            _aligned.apk
+
+          "$BT/apksigner" verify --print-certs "public/${APK_FILENAME}"
+          rm -rf _ci_keys _unsigned.apk _aligned.apk "public/${APK_FILENAME}.idsig"
+
+      - name: Generate public/version.json
+        id: meta
+        run: |
+          python3 - << 'PY'
+          import hashlib, json, os, re
+
+          yml = open('decoded/apktool.yml', encoding='utf-8').read()
+          v_code = int(re.search(r'versionCode:\s*(\d+)', yml).group(1))
+          v_name = re.search(r'versionName:\s*([^\r\n]+)', yml).group(1).strip()
+
+          apk_path = os.path.join('public', os.environ['APK_FILENAME'])
+          apk_size = os.path.getsize(apk_path)
+          sha256 = hashlib.sha256(open(apk_path, 'rb').read()).hexdigest()
+
+          changelog = []
+          if os.path.exists('changelog.txt'):
+              changelog = [l.strip() for l in open('changelog.txt', encoding='utf-8') if l.strip()]
+          if not changelog:
+              changelog = [f"Pembaruan Sister for Perta v{v_code} ({v_name})"]
+
+          repo = os.environ['GITHUB_REPOSITORY']
+          apk_name = os.environ['APK_FILENAME']
+          gh_apk_url = f"https://github.com/{repo}/releases/latest/download/{apk_name}"
+          custom_base = os.environ.get('CUSTOM_DOMAIN_URL', '').strip().rstrip('/')
+          force_update = os.environ.get('FORCE_UPDATE', 'false').lower() == 'true'
+
+          if custom_base:
+              primary_apk = f"{custom_base}/{apk_name}"
+              fallbacks = [gh_apk_url, f"https://sisterperta.vercel.app/{apk_name}"]
+          else:
+              primary_apk = gh_apk_url
+              fallbacks = [f"https://sisterperta.vercel.app/{apk_name}"]
+
+          data = {
+              "versionCode": v_code,
+              "versionName": v_name,
+              "apkUrl": primary_apk,
+              "fallbackApkUrls": fallbacks,
+              "apkSize": apk_size,
+              "sha256": sha256,
+              "forceUpdate": force_update,
+              "changelog": changelog,
+          }
+          with open('public/version.json', 'w', encoding='utf-8') as f:
+              json.dump(data, f, indent=2, ensure_ascii=False)
+          print(json.dumps(data, indent=2))
+          with open(os.environ['GITHUB_OUTPUT'], 'a') as out:
+              out.write(f"version_code={v_code}\n")
+              out.write(f"version_name={v_name}\n")
+          PY
+        env:
+          FORCE_UPDATE: ${{ github.event.inputs.force_update || 'false' }}
+
+      - name: Publish GitHub Release (APK + version.json)
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ steps.meta.outputs.version_code }}
+          name: Sister for Perta v${{ steps.meta.outputs.version_code }} (${{ steps.meta.outputs.version_name }})
+          files: |
+            public/${{ env.APK_FILENAME }}
+            public/version.json
+          make_latest: true
+
+      - name: Sync public/version.json to main (auto-triggers Vercel without token!)
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/version.json
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(ota): update version.json for v${{ steps.meta.outputs.version_code }} [skip ci]"
+            git push
+          fi
+
+      - name: Deploy public/ (APK + version.json) to Vercel Production (when VERCEL_TOKEN is set)
+        if: ${{ secrets.VERCEL_TOKEN != '' }}
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+        run: |
+          npx --yes vercel@latest deploy --prod --yes --token="$VERCEL_TOKEN"

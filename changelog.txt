@@ -1,0 +1,2 @@
+Redesain visual tema Dark Botanical Observatory & logo baru Sister for Perta
+Integrasi sistem pembaruan otomatis OTA in-app (unduh di dalam aplikasi, validasi SHA-256, dan instalasi langsung timpa)

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout android:background="@color/botanical_ground" android:padding="16.0dp" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <LinearLayout android:orientation="vertical" android:background="@drawable/rounded_background" android:padding="20.0dp" android:layout_width="match_parent" android:layout_height="wrap_content" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent">
+        <TextView android:textSize="22.0sp" android:textStyle="bold" android:textColor="@color/botanical_ink_primary" android:gravity="center" android:id="@id/tv_about" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4.0dp" android:text="Sister for Perta" app:fontFamily="@font/roboto_medium" />
+        <TextView android:textSize="13.5sp" android:textColor="@color/botanical_ink_secondary" android:gravity="center" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6.0dp" android:text="Sister - Mobile Untuk Mahasiswa Universitas Jember" />
+        <TextView android:textSize="13.0sp" android:textColor="@color/botanical_champagne" android:gravity="center" android:id="@id/tv_versi" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8.0dp" app:fontFamily="@font/roboto_medium" />
+        <ImageView android:id="@id/imageView3" android:layout_width="match_parent" android:layout_height="96.0dp" android:layout_marginTop="14.0dp" android:src="@mipmap/ic_launcher_round" />
+        <View android:background="@color/botanical_divider" android:layout_width="match_parent" android:layout_height="1.0dp" android:layout_marginTop="24.0dp" android:layout_marginBottom="16.0dp" />
+        <TextView android:textSize="14.0sp" android:textColor="@color/botanical_ink_secondary" android:gravity="center" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="UPT TI Universitas Jember" />
+        <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content">
+            <ImageView android:id="@id/imageView4" android:layout_width="match_parent" android:layout_height="84.0dp" android:layout_margin="12.0dp" android:src="@drawable/unej" />
+        </LinearLayout>
+        <TextView android:textSize="12.5sp" android:textColor="@color/botanical_ink_muted" android:gravity="center" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="©2018. Universitas Jember • redesign with deathcure" />
+        <TextView android:textSize="13.5sp" android:textColor="@color/botanical_champagne" android:gravity="center" android:id="@id/tv_policy" android:padding="8.0dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6.0dp" android:text="Privacy Policy" app:fontFamily="@font/roboto_medium" />
+    </LinearLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>

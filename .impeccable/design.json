@@ -1,0 +1,154 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-19T05:30:00Z",
+  "title": "Design System: Sister for Perta",
+  "extensions": {
+    "colorMeta": {
+      "botanical-ground": {
+        "role": "neutral",
+        "displayName": "Forest Obsidian Ground",
+        "canonical": "#0b1613",
+        "tonalRamp": ["#050a08", "#0b1613", "#132621", "#1d3830", "#2d5247", "#4a7869", "#87b0a2", "#d8e7e1"]
+      },
+      "botanical-surface": {
+        "role": "neutral",
+        "displayName": "Spruce Card Surface",
+        "canonical": "#132621",
+        "tonalRamp": ["#08110e", "#132621", "#19332c", "#24473d", "#366456", "#588c7b", "#92bdb0", "#dfece7"]
+      },
+      "botanical-chrome": {
+        "role": "primary",
+        "displayName": "Botanical Chrome Emerald",
+        "canonical": "#14382e",
+        "tonalRamp": ["#071612", "#0e2922", "#14382e", "#1e5243", "#2d7560", "#4ea086", "#87cbb4", "#d6f0e7"]
+      },
+      "botanical-champagne": {
+        "role": "primary",
+        "displayName": "Champagne Sand",
+        "canonical": "#e0bc8e",
+        "tonalRamp": ["#241a0f", "#45321e", "#6e5132", "#9b754b", "#c69c6a", "#e0bc8e", "#eed6b6", "#faf1e5"]
+      },
+      "botanical-walnut": {
+        "role": "secondary",
+        "displayName": "Roasted Walnut",
+        "canonical": "#4a3324",
+        "tonalRamp": ["#170f0a", "#2b1e16", "#4a3324", "#6e4c36", "#94694d", "#b88d70", "#d8baa4", "#f2e5dc"]
+      },
+      "botanical-mint": {
+        "role": "secondary",
+        "displayName": "Botanical Mint",
+        "canonical": "#5ad096",
+        "tonalRamp": ["#0a2417", "#14422c", "#1f6645", "#2d8f61", "#40b57d", "#5ad096", "#95e2bc", "#daf6e8"]
+      },
+      "botanical-crimson": {
+        "role": "tertiary",
+        "displayName": "Refined Coral Crimson",
+        "canonical": "#e66e72",
+        "tonalRamp": ["#290d0f", "#4f1b1f", "#7d2c31", "#a94046", "#ce585e", "#e66e72", "#f2a4a7", "#fbe2e3"]
+      },
+      "botanical-ink-primary": {
+        "role": "neutral",
+        "displayName": "Warm Botanical Ivory",
+        "canonical": "#f2f0e8",
+        "tonalRamp": ["#1d1c19", "#3c3b36", "#615f58", "#88867d", "#b0aea4", "#d4d2c8", "#f2f0e8", "#faf9f5"]
+      }
+    },
+    "typographyMeta": {
+      "headline": { "displayName": "Headline", "purpose": "App titles and modal headers." },
+      "section-title": { "displayName": "Section Title", "purpose": "Dashboard section titles (Jadwal, Event Unej)." },
+      "card-title": { "displayName": "Card Title", "purpose": "Student identity header and primary CTA labels." },
+      "body": { "displayName": "Body", "purpose": "Academic records, settings items, and form fields." },
+      "label": { "displayName": "Label", "purpose": "Compact 4-column menu captions and calendar weekdays." },
+      "credit": { "displayName": "Credit", "purpose": "Splash attribution (redesign with deathcure)." }
+    },
+    "shadows": [
+      { "name": "card-resting", "value": "0 3px 10px rgba(3, 8, 6, 0.40)", "purpose": "Subtle grounding under dark spruce cards (3dp elevation)." },
+      { "name": "hero-card", "value": "0 6px 18px rgba(3, 8, 6, 0.55)", "purpose": "Lifted student identity card on Home (6dp elevation)." }
+    ],
+    "motion": [
+      { "name": "android-standard", "value": "cubic-bezier(0.2, 0, 0, 1)", "purpose": "Native Android state transitions and Material ripple feedback." }
+    ],
+    "breakpoints": [
+      { "name": "compact-phone", "value": "360dp" },
+      { "name": "standard-phone", "value": "412dp" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Champagne Primary Pill CTA",
+      "kind": "button",
+      "refersTo": "button-champagne-cta",
+      "description": "High-salience warm champagne pill CTA for Login and Reset Password.",
+      "html": "<button class=\"ds-btn-champagne\">Login</button>",
+      "css": ".ds-btn-champagne { background: linear-gradient(90deg, #e6c699, #caa16f); color: #0b1613; font-family: Roboto, sans-serif; font-weight: 700; font-size: 15px; letter-spacing: 0.03em; height: 46px; padding: 0 44px; border: none; border-radius: 26px; cursor: pointer; transition: filter 0.18s ease, transform 0.15s ease; } .ds-btn-champagne:hover { filter: brightness(1.06); } .ds-btn-champagne:active { transform: scale(0.98); }"
+    },
+    {
+      "name": "Emerald Secondary Action Button",
+      "kind": "button",
+      "refersTo": "button-emerald-primary",
+      "description": "Deep forest emerald button for secondary forms and Presensi actions.",
+      "html": "<button class=\"ds-btn-emerald\">Presensi</button>",
+      "css": ".ds-btn-emerald { background: linear-gradient(90deg, #1f5747, #153d32); color: #f2f0e8; font-family: Roboto, sans-serif; font-weight: 500; font-size: 14px; height: 44px; padding: 0 28px; border: 1px solid #336f5d; border-radius: 25px; cursor: pointer; transition: background 0.18s ease; } .ds-btn-emerald:hover { background: #246552; }"
+    },
+    {
+      "name": "Botanical Dark Input Field",
+      "kind": "input",
+      "refersTo": "input-botanical",
+      "description": "Elevated dark spruce text input with emerald border stroke.",
+      "html": "<input class=\"ds-input-botanical\" type=\"text\" placeholder=\"Username\" />",
+      "css": ".ds-input-botanical { background: rgba(18, 39, 33, 0.88); color: #f2f0e8; font-family: Roboto, sans-serif; font-size: 15px; padding: 13px 16px; border: 1.2px solid #356254; border-radius: 16px; outline: none; transition: border-color 0.18s ease; } .ds-input-botanical::placeholder { color: #7a998d; } .ds-input-botanical:focus-visible { border-color: #e0bc8e; }"
+    },
+    {
+      "name": "Mint Outlined Utility Chip",
+      "kind": "chip",
+      "refersTo": "card-surface",
+      "description": "Outlined mint-emerald pill for Kalender Akademik and schedule filters.",
+      "html": "<button class=\"ds-chip-mint\">Kalender Akademik</button>",
+      "css": ".ds-chip-mint { background: rgba(90, 208, 150, 0.10); color: #5ad096; font-family: Roboto, sans-serif; font-weight: 500; font-size: 13px; padding: 6px 14px; border: 1.2px solid #5ad096; border-radius: 12px; cursor: pointer; transition: background 0.18s ease; } .ds-chip-mint:hover { background: rgba(90, 208, 150, 0.20); }"
+    },
+    {
+      "name": "Spruce Elevated Info Card",
+      "kind": "card",
+      "refersTo": "card-surface",
+      "description": "Primary dark spruce card container with hairline border for academic info.",
+      "html": "<div class=\"ds-card-spruce\"><div class=\"ds-card-kicker\">Program Studi</div><div class=\"ds-card-val\">S1 Teknik Elektro</div></div>",
+      "css": ".ds-card-spruce { background: #132621; border: 1px solid #223f36; border-radius: 14px; padding: 14px 16px; box-shadow: 0 3px 10px rgba(3, 8, 6, 0.40); font-family: Roboto, sans-serif; } .ds-card-kicker { color: #e0bc8e; font-size: 12.5px; font-weight: 500; margin-bottom: 4px; } .ds-card-val { color: #f2f0e8; font-size: 14.5px; }"
+    },
+    {
+      "name": "Bottom Navigation Bar",
+      "kind": "nav",
+      "refersTo": "bottom-nav",
+      "description": "Deep spruce bottom navigation bar with champagne active indicator.",
+      "html": "<nav class=\"ds-bottom-nav\"><a class=\"ds-nav-item ds-active\" href=\"#\">Home</a><a class=\"ds-nav-item\" href=\"#\">Jadwal</a><a class=\"ds-nav-item\" href=\"#\">Presensi</a><a class=\"ds-nav-item\" href=\"#\">Akun</a></nav>",
+      "css": ".ds-bottom-nav { display: flex; justify-content: space-around; align-items: center; height: 56px; background: #0d1d18; border-top: 1px solid #203e35; font-family: Roboto, sans-serif; } .ds-nav-item { color: #749388; font-size: 12px; text-decoration: none; padding: 8px 12px; transition: color 0.15s ease; } .ds-nav-item.ds-active, .ds-nav-item:hover { color: #e0bc8e; font-weight: 500; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Dark Botanical Observatory",
+    "overview": "Sister for Perta replaces a high-glare bright-blue legacy student portal with a calm, tactile dark botanical system built for daily academic use from morning lectures to late-night study sessions. Rather than defaulting to generic near-black gray with neon accents, every layer is tinted with deep forest obsidian and spruce emerald, balanced by roasted walnut warmth and crisp champagne-sand callouts.\n\nLayout topology, backend bindings, view IDs, and student muscle memory remain intact across all 204 XML layouts. Visual character arrives through tonal dark layering, painterly organic foliage backdrops on authentication and profile headers, a luminous house-and-leaves emblem integrated across every brand surface, and original menu icon symbols re-harmonized into deep emerald, moss, walnut, and ochre medallions.",
+    "keyCharacteristics": [
+      "Deep forest-obsidian grounds instead of neutral #121212 gray, reducing eye fatigue while establishing unmistakable identity.",
+      "Layered spruce surfaces paired with fine emerald hairlines (1dp) for calm card separation without heavy drop shadows.",
+      "Warm champagne sand reserved for primary actions (Login, active navigation states, key metadata labels, avatar rings) so focal cues read instantaneously.",
+      "100% original academic icon symbols preserved in warm botanical ivory inside harmonized dark botanical circular medallions."
+    ],
+    "rules": [
+      { "name": "The Tinted-Dark Rule", "body": "Never place pure #000000 black or neutral #121212 gray grounds beside the botanical palette; every dark surface carries deep emerald or espresso tint so layers read as one cohesive material world.", "section": "colors" },
+      { "name": "The Champagne Scarcity Rule", "body": "Reserve solid botanical-champagne fills for the single primary CTA per form (Login, Reset) and thin accents (active nav tab, avatar rings, NIM metadata) so attention lands immediately where action is needed.", "section": "colors" },
+      { "name": "The Split-Token Contrast Rule", "body": "Keep dark emerald surface fills (botanical-chrome) strictly separate from luminous emerald text accents (colorBlue / botanical-accent-emerald) so text never lands dark-on-dark across secondary screens.", "section": "colors" },
+      { "name": "The sp-Only Rule", "body": "Keep every readable label and body text sized in sp so Android font-size scaling never breaks student readability.", "section": "typography" },
+      { "name": "The Tonal-First Elevation Rule", "body": "Distinguish stacked surfaces by stepping from botanical-ground -> botanical-surface -> botanical-surface-elevated with 1dp hairline borders instead of heavy drop shadows.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do keep all layout/, layout-v17/, and layout-v21/ variants synchronized whenever styling a screen so Android API 21+ devices receive every visual update.",
+      "Do use @color/botanical_* semantic tokens for new cards, inputs, dividers, and text rather than raw #ffffff or #000000 hex literals.",
+      "Do keep dark-circle calendar selections (#845534 / #1e5c49) paired with warm ivory numbers (#f2f0e8) so selected dates always exceed 6:1 contrast.",
+      "Do keep the house-and-leaves emblem inside Android's 66% adaptive safe zone on ic_launcher_foreground.png across all five mipmap densities."
+    ],
+    "donts": [
+      "Don't touch smali*, backend endpoints, view @id/... contracts, or AndroidManifest.xml components during visual updates.",
+      "Don't introduce bright white #ffffffff cards, dialog fills, or backgroundTint overrides that break dark-mode coherence.",
+      "Don't leave transparent cutouts inside monochrome dark icons (as originally existed in ic_more.png); ensure every icon symbol is opaque warm ivory over its medallion."
+    ]
+  }
+}

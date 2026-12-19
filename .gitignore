@@ -1,0 +1,27 @@
+# Private signing keystore - NEVER commit to Git!
+keystore/
+*.jks
+*.keystore
+*.p12
+
+# Apktool build cache & temporary files
+decoded/build/
+_unsigned.apk
+_aligned.apk
+_dryrun.apk
+_ota_build/
+_ci_tools/
+_ci_keys/
+_verify_*.dex
+*.idsig
+
+# Compiled APK binaries (published automatically via GitHub Releases / Vercel)
+base.apk
+sister-deathcure-redesign.apk
+public/*.apk
+
+# Impeccable runtime snapshots
+.impeccable/review/
+.impeccable/mocks/
+.impeccable/questions/
+.impeccable/config.local.json
