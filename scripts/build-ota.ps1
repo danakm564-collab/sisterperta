@@ -74,10 +74,15 @@ $pubDir = "$root\public"
 New-Item -ItemType Directory -Path $pubDir -Force | Out-Null
 Copy-Item $outApk "$pubDir\sister-for-perta.apk" -Force
 
-$existingCl = @(
-    "Redesain tema Dark Botanical Observatory & logo baru",
-    "Sistem pembaruan otomatis OTA in-app (unduh, validasi SHA-256, dan instal langsung timpa)"
-)
+$clFile = "$root\changelog.txt"
+$existingCl = if (Test-Path $clFile) {
+    @(Get-Content $clFile -Encoding UTF8 | ForEach-Object { $_.Trim() } | Where-Object { $_ -ne '' })
+} else {
+    @(
+        "Redesain tema Dark Botanical Observatory & logo baru",
+        "Sistem pembaruan otomatis OTA in-app (unduh, validasi SHA-256, dan instal langsung timpa)"
+    )
+}
 $manifest = [ordered]@{
     versionCode = $vCode
     versionName = $vName

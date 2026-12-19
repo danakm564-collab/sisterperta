@@ -1114,7 +1114,7 @@
     move-result-object p1
 
     .line 105
-    invoke-interface {p1, v2}, Landroid/view/Menu;->getItem(I)Landroid/view/MenuItem;
+    invoke-interface {p1, v1}, Landroid/view/Menu;->getItem(I)Landroid/view/MenuItem;
 
     move-result-object p1
 
