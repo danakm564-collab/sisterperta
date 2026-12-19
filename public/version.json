@@ -1,16 +1,15 @@
 {
-    "versionCode":  88,
-    "versionName":  "deathcure",
-    "apkUrl":  "https://github.com/danakm564-collab/sisterperta/releases/latest/download/sister-for-perta.apk",
-    "fallbackApkUrls":  [
-                            "https://sisterperta.vercel.app/sister-for-perta.apk",
-                            "https://sister.cure.my.id/sister-for-perta.apk"
-                        ],
-    "apkSize":  16893139,
-    "sha256":  "5b8176812e65b5745cbcf2074bd97902f782e4cbfc522881aa6191cda5a85fea",
-    "forceUpdate":  false,
-    "changelog":  [
-                      "Redesain tema Dark Botanical Observatory \u0026 logo baru",
-                      "Sistem pembaruan otomatis OTA in-app (unduh, validasi SHA-256, dan instal langsung timpa)"
-                  ]
+  "versionCode": 88,
+  "versionName": "deathcure",
+  "apkUrl": "https://github.com/danakm564-collab/sisterperta/releases/latest/download/sister-for-perta.apk",
+  "fallbackApkUrls": [
+    "https://sisterperta.vercel.app/sister-for-perta.apk"
+  ],
+  "apkSize": 16893139,
+  "sha256": "dd2fc2a770503c3a4fc93d8561ee7aeb44f6d0fe8bcb7abbdbdf7429cfdba2d0",
+  "forceUpdate": false,
+  "changelog": [
+    "Redesain visual tema Dark Botanical Observatory & logo baru Sister for Perta",
+    "Integrasi sistem pembaruan otomatis OTA in-app (unduh di dalam aplikasi, validasi SHA-256, dan instalasi langsung timpa)"
+  ]
 }
