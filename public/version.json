@@ -3,11 +3,10 @@
   "versionName": "deathcure",
   "apkUrl": "https://github.com/danakm564-collab/sisterperta/releases/latest/download/sister-for-perta.apk",
   "fallbackApkUrls": [
-    "https://sisterperta.vercel.app/sister-for-perta.apk",
-    "https://sister.cure.my.id/sister-for-perta.apk"
+    "https://sisterperta.vercel.app/sister-for-perta.apk"
   ],
   "apkSize": 16893139,
-  "sha256": "d3775db8d610ddf4c2c1e3c94dee86868be8d0217fa10122bc42eec9b43e40d1",
+  "sha256": "e3b25fb4a46d05fc323894d6ddbf9b3149a8d8fb76154d482d2c2dd0762edb41",
   "forceUpdate": false,
   "changelog": [
     "Menghapus tab Chat yang tidak terpakai dari navigasi bawah (hanya Home & Akun)",
