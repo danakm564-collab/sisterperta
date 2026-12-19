@@ -22,7 +22,7 @@ colors:
   botanical-danger-surface: "#7d2c31"
   botanical-ink-primary: "#f2f0e8"
   botanical-ink-secondary: "#a3bdb3"
-  botanical-ink-muted: "#7a998d"
+  botanical-ink-muted: "#8aa89d"
   botanical-divider: "#223f36"
   botanical-stroke: "#2e5448"
 typography:

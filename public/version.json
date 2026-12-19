@@ -1,15 +1,17 @@
 {
-  "versionCode": 89,
-  "versionName": "deathcure",
-  "apkUrl": "https://github.com/danakm564-collab/sisterperta/releases/latest/download/sister-for-perta.apk",
-  "fallbackApkUrls": [
-    "https://sisterperta.vercel.app/sister-for-perta.apk"
-  ],
-  "apkSize": 16893139,
-  "sha256": "e3b25fb4a46d05fc323894d6ddbf9b3149a8d8fb76154d482d2c2dd0762edb41",
-  "forceUpdate": false,
-  "changelog": [
-    "Menghapus tab Chat yang tidak terpakai dari navigasi bawah (hanya Home & Akun)",
-    "Menyesuaikan indeks navigasi halaman Akun agar stabil tanpa crash"
-  ]
+    "versionCode":  90,
+    "versionName":  "deathcure",
+    "apkUrl":  "https://github.com/danakm564-collab/sisterperta/releases/latest/download/sister-for-perta.apk",
+    "fallbackApkUrls":  [
+                            "https://sisterperta.vercel.app/sister-for-perta.apk",
+                            "https://sister.cure.my.id/sister-for-perta.apk"
+                        ],
+    "apkSize":  16901331,
+    "sha256":  "c6777447b7ea77be1cb6375a89e3d96c749e54036b4a4228b357993fc59507a2",
+    "forceUpdate":  false,
+    "changelog":  [
+                      "Upgrade penuh artwork daun Dark Botanical menjadi efek 3D sculpted normal-mapped yang realistis dengan bayangan lembut (Login, Profil \u0026 Doodle)",
+                      "Pembersihan logo utama agar interior rumah transparan jernih tanpa kabut putih, plus perbaikan seam ikon widget",
+                      "Perbaikan ikon QR Login (hapus biru lama), ikon halaman Akun resolusi tinggi, penyelarasan tint ikon, fokus input champagne, dan kontras teks muted \u003e= 4.8:1"
+                  ]
 }

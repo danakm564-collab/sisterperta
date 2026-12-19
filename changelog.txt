@@ -1,2 +1,3 @@
-Menghapus tab Chat yang tidak terpakai dari navigasi bawah (hanya Home & Akun)
-Menyesuaikan indeks navigasi halaman Akun agar stabil tanpa crash
+Upgrade penuh artwork daun Dark Botanical menjadi efek 3D sculpted normal-mapped yang realistis dengan bayangan lembut (Login, Profil & Doodle)
+Pembersihan logo utama agar interior rumah transparan jernih tanpa kabut putih, plus perbaikan seam ikon widget
+Perbaikan ikon QR Login (hapus biru lama), ikon halaman Akun resolusi tinggi, penyelarasan tint ikon, fokus input champagne, dan kontras teks muted >= 4.8:1

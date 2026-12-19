@@ -32,7 +32,7 @@
     <color name="colorBlue">#ff62cfa0</color>
     <color name="colorBlueDark">#ff091512</color>
     <color name="colorGreen">#ff5ad096</color>
-    <color name="colorHint_black">#ff82a195</color>
+    <color name="colorHint_black">#ff8aa89d</color>
     <color name="colorHint_white">#b5dce8e2</color>
     <color name="colorOrange">#ffe2965c</color>
     <color name="colorPrimary">#fff0efea</color>
@@ -172,7 +172,7 @@
     <color name="botanical_ink_on_champagne">#ff0b1613</color>
     <color name="botanical_ink_primary">#fff2f0e8</color>
     <color name="botanical_ink_secondary">#ffa3bdb3</color>
-    <color name="botanical_ink_muted">#ff7a998d</color>
+    <color name="botanical_ink_muted">#ff8aa89d</color>
     <color name="botanical_divider">#ff223f36</color>
     <color name="botanical_stroke">#ff2e5448</color>
     <color name="botanical_danger_surface">#ff7d2c31</color>
