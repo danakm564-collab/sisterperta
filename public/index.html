@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sister for Perta — Unduh &amp; OTA Update</title>
+  <link rel="icon" type="image/png" href="/logo.png" />
+  <meta name="theme-color" content="#0b1613" />
+  <style>
+    :root {
+      --ground: #0b1613;
+      --surface: #132621;
+      --surface-inset: #0e1e1a;
+      --chrome: #163f34;
+      --walnut: #4a3324;
+      --champagne: #e0bc8e;
+      --champagne-deep: #c69c6a;
+      --mint: #5ad096;
+      --ink: #f2f0e8;
+      --ink-secondary: #a3bdb3;
+      --ink-muted: #7a998d;
+      --border: #223f36;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(ellipse 70% 50% at 85% 8%, rgba(74, 51, 36, 0.55), transparent 65%),
+        radial-gradient(ellipse 65% 55% at 15% 12%, rgba(28, 84, 68, 0.45), transparent 62%),
+        linear-gradient(160deg, #102922 0%, var(--ground) 52%, #07100d 100%);
+      display: grid;
+      place-items: center;
+      padding: 24px 16px;
+      line-height: 1.5;
+    }
+
+    .shell {
+      width: 100%;
+      max-width: 480px;
+      background: rgba(19, 38, 33, 0.92);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 28px 24px 24px;
+      box-shadow: 0 24px 60px rgba(3, 8, 6, 0.65);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .brand img {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      box-shadow: 0 8px 22px rgba(4, 12, 9, 0.55);
+    }
+
+    .brand h1 {
+      font-size: 1.45rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+    }
+
+    .brand p {
+      font-size: 0.88rem;
+      color: var(--ink-secondary);
+      margin-top: 2px;
+    }
+
+    .meta-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .pill {
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: rgba(224, 188, 142, 0.12);
+      border: 1px solid rgba(224, 188, 142, 0.34);
+      color: var(--champagne);
+    }
+
+    .pill.mint {
+      background: rgba(90, 208, 150, 0.1);
+      border-color: rgba(90, 208, 150, 0.34);
+      color: var(--mint);
+    }
+
+    .changelog-box {
+      background: var(--surface-inset);
+      border: 1px solid #1d3930;
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 20px;
+    }
+
+    .changelog-box h2 {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+      margin-bottom: 10px;
+    }
+
+    .changelog-box ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.9rem;
+      color: var(--ink);
+    }
+
+    .changelog-box li {
+      position: relative;
+      padding-left: 16px;
+    }
+
+    .changelog-box li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 9px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--mint);
+    }
+
+    .cta {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      min-height: 48px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #e6c699, var(--champagne-deep));
+      color: var(--ground);
+      font-weight: 700;
+      font-size: 0.96rem;
+      text-decoration: none;
+      letter-spacing: 0.02em;
+      transition: filter 0.16s ease, transform 0.12s ease;
+    }
+
+    .cta:hover { filter: brightness(1.06); }
+    .cta:active { transform: scale(0.985); }
+
+    .secondary-links {
+      display: flex;
+      justify-content: center;
+      gap: 18px;
+      margin-top: 14px;
+      font-size: 0.82rem;
+    }
+
+    .secondary-links a {
+      color: var(--ink-secondary);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(163, 189, 179, 0.35);
+      padding-bottom: 1px;
+    }
+
+    .secondary-links a:hover { color: var(--champagne); border-color: var(--champagne); }
+
+    .hash {
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+      word-break: break-all;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 14px;
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      letter-spacing: 0.04em;
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header class="brand">
+      <img src="/logo.png" alt="Logo Sister for Perta" />
+      <div>
+        <h1>Sister for Perta</h1>
+        <p>Portal Akademik Mobile &bull; OTA Release Server</p>
+      </div>
+    </header>
+
+    <div class="meta-strip">
+      <span class="pill" id="versionBadge">Memuat versi…</span>
+      <span class="pill mint" id="sizeBadge">Android APK</span>
+    </div>
+
+    <section class="changelog-box">
+      <h2>Daftar Perubahan</h2>
+      <ul id="changelogList">
+        <li>Memuat informasi pembaruan terbaru…</li>
+      </ul>
+    </section>
+
+    <a class="cta" id="downloadBtn" href="https://github.com/danakm564-collab/sisterperta/releases/latest/download/sister-for-perta.apk">
+      Unduh APK Terbaru
+    </a>
+
+    <nav class="secondary-links">
+      <a href="/version.json">version.json</a>
+      <a href="https://github.com/danakm564-collab/sisterperta/releases">GitHub Releases</a>
+    </nav>
+
+    <div class="hash" id="shaBox">SHA-256: memuat…</div>
+    <footer>redesign with deathcure</footer>
+  </main>
+
+  <script>
+    (async function () {
+      try {
+        const res = await fetch('/version.json', { cache: 'no-store' });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const data = await res.json();
+
+        document.getElementById('versionBadge').textContent =
+          (data.versionName || 'release') + ' (v' + data.versionCode + ')';
+
+        if (data.apkSize) {
+          const mb = (data.apkSize / (1024 * 1024)).toFixed(2);
+          document.getElementById('sizeBadge').textContent = mb + ' MB • Signed APK';
+        }
+
+        if (data.apkUrl) {
+          document.getElementById('downloadBtn').href = data.apkUrl;
+        }
+
+        const ul = document.getElementById('changelogList');
+        ul.innerHTML = '';
+        const items = Array.isArray(data.changelog) ? data.changelog : [String(data.changelog || '')];
+        items.filter(Boolean).forEach(function (line) {
+          const li = document.createElement('li');
+          li.textContent = line;
+          ul.appendChild(li);
+        });
+
+        document.getElementById('shaBox').textContent =
+          data.sha256 ? 'SHA-256 APK: ' + data.sha256 : 'SHA-256 APK: —';
+      } catch (err) {
+        document.getElementById('versionBadge').textContent = 'Versi Terbaru';
+      }
+    })();
+  </script>
+</body>
+</html>

@@ -7,6 +7,7 @@ on:
       - 'decoded/**'
       - 'ota-src/**'
       - 'changelog.txt'
+      - '.github/workflows/ota-release.yml'
   workflow_dispatch:
     inputs:
       force_update:
@@ -75,6 +76,10 @@ jobs:
           KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
         run: |
+          if [ -z "$KEYSTORE_BASE64" ]; then
+            echo "ERROR: Secret KEYSTORE_BASE64 belum diisi di GitHub Actions Secrets!" >&2
+            exit 1
+          fi
           BT="${ANDROID_HOME}/build-tools/${BUILD_TOOLS_VERSION}"
           mkdir -p public _ci_keys
           echo "$KEYSTORE_BASE64" | base64 -d > _ci_keys/release.jks
@@ -94,6 +99,8 @@ jobs:
 
       - name: Generate public/version.json
         id: meta
+        env:
+          FORCE_UPDATE: ${{ github.event.inputs.force_update || 'false' }}
         run: |
           python3 - << 'PY'
           import hashlib, json, os, re
@@ -142,8 +149,6 @@ jobs:
               out.write(f"version_code={v_code}\n")
               out.write(f"version_name={v_name}\n")
           PY
-        env:
-          FORCE_UPDATE: ${{ github.event.inputs.force_update || 'false' }}
 
       - name: Publish GitHub Release (APK + version.json)
         uses: softprops/action-gh-release@v2
@@ -155,7 +160,7 @@ jobs:
             public/version.json
           make_latest: true
 
-      - name: Sync public/version.json to main (auto-triggers Vercel without token!)
+      - name: Sync public/version.json to main (auto-triggers Vercel)
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -165,11 +170,14 @@ jobs:
             git push
           fi
 
-      - name: Deploy public/ (APK + version.json) to Vercel Production (when VERCEL_TOKEN is set)
-        if: ${{ secrets.VERCEL_TOKEN != '' }}
+      - name: Deploy public/ to Vercel Production (optional when VERCEL_TOKEN is set)
         env:
           VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
           VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
           VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
         run: |
-          npx --yes vercel@latest deploy --prod --yes --token="$VERCEL_TOKEN"
+          if [ -n "$VERCEL_TOKEN" ]; then
+            npx --yes vercel@latest deploy --prod --yes --token="$VERCEL_TOKEN"
+          else
+            echo "VERCEL_TOKEN tidak diset — Vercel auto-deploy tetap berjalan via Git sync."
+          fi
